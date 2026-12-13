@@ -1,45 +1,53 @@
 # Sigillum
 
-**Fraktale 3D w czasie rzeczywistym, w przeglądarce, w jednym pliku. Bez frameworka, bo nie był potrzebny.**
+**Sen o fraktalach. Lot przez nieskończone struktury 3D w czasie rzeczywistym, w przeglądarce, w jednym pliku.**
 
 https://nonahex-4.github.io/sigillum/
 
-<img width="1468" height="807" alt="image" src="https://github.com/user-attachments/assets/50cc5cb4-3e91-4b43-bd1f-da809a9e5e94" />
+<img width="1464" height="815" alt="image" src="https://github.com/user-attachments/assets/5c3ed130-1082-459f-ae4d-278eda596e18" />
 
-Kamera leci przez nieskończone struktury matematyczne i sama omija ściany. Ty możesz przejąć stery myszką. Nie musisz, ale możesz. Spróbuj śmiało.
+Kliknij „Zaśnij” i daj się nieść. Kamera sama płynie przez matematyczne korytarze, baseny i schody bez końca i sama omija ściany. Kiedy zechcesz, przejmij stery i zwiedzaj na własną rękę.
 
-## W skrócie, bo czas to zasób
+> ⚠️ **Ostrzeżenie o migotaniu.** Niektóre efekty mogą wpływać na osoby z padaczką fotogenną. Na ekranie startowym jest tryb „Bez migotania”, a aplikacja respektuje systemowe ustawienie „ogranicz ruch”.
 
-- **Pięć fraktali** liczonych raymarchingiem po funkcjach odległości (SDF): gąbka Mengera, Mandelbulb, pseudo-Kleinian, pianka apolońska i kryształ IFS.
-- **Autonomiczna kamera**: te same SDF-y są przepisane w JS, więc kamera sonduje przestrzeń przed sobą, wybiera najwolniejszy kierunek i wypycha się ze ściany, zanim w nią wejdzie.
-- **Postprocessing w kilku przebiegach**: echo z feedbackiem, bloom z rozmyciem gaussowskim, tone mapping ACES, aberracja chromatyczna i korekcja barw.
-- **Adaptacyjna rozdzielczość**: aplikacja sama pilnuje płynności.
-- **Asynchroniczna kompilacja shaderów** (`KHR_parallel_shader_compile`), żeby nic nie zamrażało interfejsu.
-- **Zero zależności.** Jeden `index.html`, około 1200 linii. `node_modules` waży tu dokładnie zero bajtów.
+## W skrócie
+
+- **Osiem światów** liczonych raymarchingiem po funkcjach odległości (SDF): gąbka Mengera, Mandelbulb, pseudo-Kleinian, pianka apolońska, kryształ IFS, Płaskowyż (Mandelbox), Baseny i Schody.
+- **Trzy tryby**: **Sen** (autopilot sam wybiera drogę), **Ręczny** (WASD i strzałki, a na telefonie joystick i żyroskop) oraz **Kontemplacja** (powolne dryfowanie).
+- **Dreamcore**: pastele, ziarno VHS i szepty w przestrzeni, do tego ambientowy dźwięk.
+- **Autonomiczna kamera**: te same SDF-y są przepisane w JS, więc kamera sonduje przestrzeń przed sobą i odpycha się od ścian, zanim w nie wejdzie. Bulwę i Kryształ przelatujesz tuż nad powierzchnią.
+- **Postprocessing**: echo z feedbackiem, bloom, tone mapping ACES, aberracja chromatyczna, korekcja barw i wyostrzanie.
+- **Adaptacyjna rozdzielczość i oszczędzanie baterii**: aplikacja sama pilnuje płynności.
+- **Zero zależności.** Jeden `index.html`. `node_modules` waży tu dokładnie zero bajtów.
 
 ## Co potrafi
 
-**Złudzenia optyczne**: moiré, dryf peryferyjny, zakrzywienie przestrzeni, tunel echa, „oddychanie” obrazu i lustro kalejdoskopu. Do tego stereo: wiggle albo anaglif dla posiadaczy okularów czerwono-cyjanowych, którzy wiedzieli, że kiedyś się przydadzą!
+**Złudzenia optyczne**: moiré, dryf peryferyjny, zakrzywienie przestrzeni, tunel echa, „oddychanie” obrazu i lustro kalejdoskopu. Do tego stereo: płynne wiggle albo anaglif dla posiadaczy okularów czerwono-cyjanowych.
 
-**Kolory**: 13 gotowych palet, edytor własnej, generator palet według harmonii barw (analogiczna, dopełniająca, triada, rozszczepiona) oraz import i eksport w HEX. Do tego odcień, nasycenie i jasność. Zgadywanie kolorów zostawiam innym.
+**Kolory**: 13 gotowych palet, edytor własnej, generator palet według harmonii barw oraz import i eksport w HEX.
 
-**Eksport**: PNG, wideo WebM i link, który zapisuje cały stan w adresie URL. Wysyłasz komuś dokładnie to, co widzisz, bez tłumaczenia „kliknij tam, potem tam”.
+**Eksport**: PNG, wideo WebM i link, który zapisuje cały stan razem z miejscem, w którym jesteś. Wysyłasz komuś dokładnie ten zakątek snu.
+
+**Telefon**: panel jako wysuwana szuflada, gesty dotykowe, joystick i żyroskop. Interfejs po polsku i po angielsku.
 
 ## Sterowanie
 
 ```
-1-5   fraktal            [ ]     paleta
-C     nowa paleta        E       edytor kolorów
-T     tęcza              G       głębia / stereo
-K     lustro             A       autopilot
-R     losuj wszystko     spacja  pauza
-S V L png / wideo / link H       schowaj panel
-F     pełny ekran        mysz    kierunek lotu, kółko: prędkość
+1-8      świat               M         tryb: Sen / Ręczny / Kontemplacja
+W A S D  lot (tryb Ręczny)   strzałki  rozglądanie się
+N        dźwięk              B         Dreamcore
+[ ]      paleta              C         nowa paleta
+E        edytor kolorów      T         tęcza
+G        głębia / stereo     K         lustro
+R        losuj wszystko      spacja    pauza
+P        PNG                 V / L     wideo / link
+H        schowaj panel       F         pełny ekran
+I        licznik FPS         mysz      kierunek, kółko: prędkość
 ```
 
 ## Wydajność
 
-Wszystko liczy karta graficzna. Na grafice zintegrowanej rozdzielczość sama się dopasuje, a jeśli chcesz decydować sam, dopisz `?q=0.5` do adresu (zakres 0.25–1). Wymagany WebGL2, czyli każda przeglądarka, która nie jest muzealnym eksponatem.
+Wszystko liczy karta graficzna. Na grafice zintegrowanej rozdzielczość sama się dopasuje, a jeśli chcesz decydować sam, dopisz `?q=0.5` do adresu (zakres 0.25–1). Wymagany WebGL2. Gdy przeglądarka zgubi kontekst grafiki (np. po uśpieniu laptopa), aplikacja sama go odtworzy.
 
 ## Uruchomienie
 
